@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Claude Auto Continue</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Claude Auto Continue</h1>
+  </header>
+
+  <section id="status-section">
+    <div id="status">Loading…</div>
+    <button id="clear" hidden>Cancel scheduled continuation</button>
+  </section>
+
+  <section class="explainer">
+    <p>
+      When Claude shows a usage-limit message
+      (e.g. <em>"You are out of free messages until 6:40&nbsp;PM"</em>),
+      this extension schedules itself to send
+      <strong>"Please continue from where you stopped"</strong>
+      about 30&nbsp;seconds after the limit resets — even if the Claude tab is closed.
+    </p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

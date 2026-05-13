@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Auto Continue",
+  "version": "1.0.0",
+  "description": "When Claude shows 'You are out of free messages until X:XX PM', this extension waits for the reset and automatically sends 'Please continue from where you stopped'.",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://claude.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://claude.com/*"
+      ],
+      "js": [
+        "lib/timeParser.js",
+        "lib/selectors.js",
+        "lib/limitObserver.js",
+        "lib/promptSender.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Claude Auto Continue",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
